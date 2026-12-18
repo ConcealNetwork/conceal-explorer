@@ -1,14 +1,25 @@
 var CCX_GlobalNodeMap = (function () {
   var markerClusters = null;
   var myIcon = null;
-  var mbAttr = null;
   var map = null;
 
   function Initialize() {
     var self = this;
   }
 
+  Initialize.destroy = function () {
+    if (map) {
+      map.remove();
+      map = null;
+    }
+    markerClusters = null;
+  };
+
   Initialize.load = function (container, callback) {
+    if (map && map.getContainer() !== document.getElementById(container)) {
+      Initialize.destroy();
+    }
+
     if (!map) {
       map = L.map(container, {
         center: [10.0, 5.0],
@@ -20,15 +31,6 @@ var CCX_GlobalNodeMap = (function () {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         subdomains: ['a', 'b', 'c']
       }).addTo(map);
-
-
-      mbAttr = 'Map data &copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors, ' +
-        '<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>, ' +
-        'Imagery © <a href="https://www.mapbox.com/">Mapbox</a>',
-        mbUrl = 'https://api.tiles.mapbox.com/v4/{id}/{z}/{x}/{y}.png?access_token=pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4NXVycTA2emYycXBndHRqcmZ3N3gifQ.rJcFIG214AriISLbB6B5aw';
-
-      L.tileLayer(mbUrl, { id: 'mapbox.light', attribution: mbAttr }).addTo(map);
-      //L.tileLayer(mbUrl, {id: 'mapbox.streets',   attribution: mbAttr});
 
       myIcon = L.icon({
         iconUrl: 'img/pin24.png',
@@ -74,6 +76,10 @@ var CCX_GlobalNodeMap = (function () {
     }
 
     $.getJSON("https://explorer.conceal.network/services/nodes/geodata", function (data) {
+      if (!map) {
+        return;
+      }
+
       $("#nodesNumber").html("(" + data.length + " online)");
 
       if (markerClusters) {
@@ -94,6 +100,8 @@ var CCX_GlobalNodeMap = (function () {
 
       map.addLayer(markerClusters);
       callback(true);
+    }).fail(function () {
+      callback(false);
     });
   };
 

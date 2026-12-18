@@ -1,0 +1,53 @@
+<div class="card mg-t-20" id="nodeInfo">
+  <div class="card-header tx-medium bd-0 tx-white bg-primary-dark">
+    <h2 class="nodesTitleBar">
+      <div class="nodeTitleText">
+        <i class="fa fa-binoculars" aria-hidden="true"></i><span id="nodesTitle">All Nodes</span><span
+          id="nodesNumber"></span>
+      </div>
+      <div class="nodeTitleButton">
+        <button class="btn btn-primary-outline" type="button" id="refreshNodes">
+          <span class="btnIcon fa fa-search"></span><span tkey="refreshNodes">Refresh list</span>
+        </button>
+      </div>
+    </h2>
+  </div>
+  <div class="card-body card-body-info">
+    <p class="card-subtitle tx-normal mg-b-15" id="nodesSubtitle">This is a map of all Nodes that were detected on the network recently.</p>
+    <div class="row">
+      <div id="globalNodeMap"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  currentPage = {
+    destroy: function () {
+      CCX_GlobalNodeMap.destroy();
+    },
+    init: function () {
+      loadTranslations();
+    },
+    update: function () { }
+  };
+
+  var nodeLoadingIndicator = $('#nodeInfo').loadingIndicator({
+    useImage: false,
+    showOnInit: false
+  }).data("loadingIndicator");
+
+  function loadGlobalNodeMap() {
+    nodeLoadingIndicator.show();
+    CCX_GlobalNodeMap.load('globalNodeMap', function (ok) {
+      nodeLoadingIndicator.hide();
+      $("#refreshNodes").show();
+      if (!ok) $("#nodesNumber").text(" (node list unavailable)");
+    });
+  }
+
+  $("#refreshNodes").click(function () {
+    loadGlobalNodeMap();
+  });
+
+  loadGlobalNodeMap();
+</script>

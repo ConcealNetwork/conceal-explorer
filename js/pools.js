@@ -182,10 +182,15 @@ var displayChart = function displayChart() {
 var lazyRefreshChart = debounce(displayChart, 50, true);
 
 function initializePoolList() {
-  poolsLoadingIndicator = $('#poolList').loadingIndicator({
+  poolsLoadingIndicator = $('#network-pools-holder').loadingIndicator({
     useImage: false,
     showOnInit: true
   }).data("loadingIndicator");
+
+  if (!poolListUrl) {
+    showPoolListUnavailable();
+    return;
+  }
 
   $.getJSON(poolListUrl, function (data, textStatus, jqXHR) {
     data.forEach(function (element) {
@@ -204,7 +209,16 @@ function initializePoolList() {
     poolsLoadingIndicator.hide();
     // refresh chart once
     lazyRefreshChart();
-  });
+  }).fail(showPoolListUnavailable);
+}
+
+function showPoolListUnavailable() {
+  poolsLoadingIndicator.hide();
+  var cell = createTextCell('Pool list unavailable.');
+  cell.colSpan = 7;
+  var row = document.createElement('tr');
+  row.appendChild(cell);
+  $('#pools_rows').empty().append(row);
 }
 
 setInterval(function () {
