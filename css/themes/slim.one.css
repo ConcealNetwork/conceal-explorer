@@ -1201,7 +1201,6 @@ hr {
 #network-pools {
   border-color: var(--surface-border);
 }
-
 .bg-primary-dark {
   background-color: var(--surface-popover) !important;
   border: 0 !important;

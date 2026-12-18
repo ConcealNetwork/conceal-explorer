@@ -100,6 +100,8 @@ var CCX_GlobalNodeMap = (function () {
 
       map.addLayer(markerClusters);
       callback(true);
+    }).fail(function () {
+      callback(false);
     });
   };
 

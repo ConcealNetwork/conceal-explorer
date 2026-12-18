@@ -38,9 +38,10 @@
 
   function loadGlobalNodeMap() {
     nodeLoadingIndicator.show();
-    CCX_GlobalNodeMap.load('globalNodeMap', function () {
+    CCX_GlobalNodeMap.load('globalNodeMap', function (ok) {
       nodeLoadingIndicator.hide();
       $("#refreshNodes").show();
+      if (!ok) $("#nodesNumber").text(" (node list unavailable)");
     });
   }
 

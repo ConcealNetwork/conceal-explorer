@@ -30,7 +30,20 @@
     </div>
   </div><!-- d-flex -->
   <div class="card">
-    <div class="input-group">
+    <style>
+      #explorer-pager {
+        align-items: stretch;
+      }
+      #explorer-pager > .input-group-addon {
+        height: auto;
+        line-height: 1.5;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+      }
+    </style>
+    <div class="input-group" id="explorer-pager">
       <a id="next-page" href="#" class="btn btn-primary-outline input-group-addon disabled"><i class="fa fa-arrow-left"
           aria-hidden="true"></i> <span tkey="btnNewer">Newer</span></a>
       <span class="input-group-addon" id="heightNumber">№</span>
