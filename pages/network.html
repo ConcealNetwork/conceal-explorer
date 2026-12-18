@@ -22,7 +22,9 @@
 
 <script>
   currentPage = {
-    destroy: function () { },
+    destroy: function () {
+      CCX_GlobalNodeMap.destroy();
+    },
     init: function () {
       loadTranslations();
     },
