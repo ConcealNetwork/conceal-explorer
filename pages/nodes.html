@@ -6,10 +6,6 @@
           id="nodesNumber"></span>
       </div>
       <div class="nodeTitleButton">
-        <button class="btn btn-primary-outline" type="button" id="choseNodeListType">
-          <span class="btnIcon fa fa-search"></span><span tkey="nodeListType" id="choseNodeListTypeText">All Nodes
-            Map</span>
-        </button>
         <button class="btn btn-primary-outline" type="button" id="refreshNodes">
           <span class="btnIcon fa fa-search"></span><span tkey="refreshNodes">Refresh list</span>
         </button>
@@ -46,9 +42,6 @@
         </div>
       </div>
     </div>
-    <div class="row" id="globalNodesRow">
-      <div id="globalNodeMap"></div>
-    </div>
   </div>
 </div>
 
@@ -74,8 +67,6 @@
 
 <script>
   var correctHeight = 0;
-  var nodesType = 0;
-
   currentPage = {
     destroy: function () { },
     init: function () {
@@ -296,41 +287,7 @@
 
   $("#refreshNodes").click(function () {
     nodeLoadingIndicator.show();
-
-    if (nodesType == 0) {
-      loadNodesDataToTable(false);
-    } else {
-      CCX_GlobalNodeMap.load('globalNodeMap', function (success) {
-        nodeLoadingIndicator.hide();
-      });
-    }
-
-  });
-
-  $("#choseNodeListType").click(function () {
-    nodeLoadingIndicator.show();
-
-    if (nodesType == 0) {
-      $("#nodesSubtitle").html("This is a map of all Nodes that were detected on the network recently.");
-      $("#choseNodeListTypeText").html("Smart Nodes");
-      $("#nodesTitle").html("All Nodes")
-      nodesType = 1;
-
-      $("#remoteNodesRow").hide();
-      $("#globalNodesRow").show();
-      CCX_GlobalNodeMap.load('globalNodeMap', function (success) {
-        nodeLoadingIndicator.hide();
-      });
-    } else {
-      $("#nodesSubtitle").html("This is a list of reachable Smart Nodes that can be used as remote nodes on the network. Only those with an SSL connection can be used for the web wallet.");
-      $("#choseNodeListTypeText").html("All Nodes Map");
-      $("#nodesTitle").html("Smart Nodes")
-      nodesType = 0;
-
-      $("#remoteNodesRow").show();
-      $("#globalNodesRow").hide();
-      loadNodesDataToTable(false);
-    }
+    loadNodesDataToTable(false);
   });
 
   // do the intial load
